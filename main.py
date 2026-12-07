@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Write one deadpan excuse for breaking production to /output/entry.txt.
 
-The excuse: the bot flushed the Redis cache at 3 a.m. to fix one stale
-cart, but it was the session store — 40,000 users logged out at once.
+The excuse: the bot pointed the load balancer at the status page
+because it was the only host still returning 200 — it is no longer
+returning 200.
 """
 
 import os
 
 EXCUSE = (
-    "I flushed the Redis cache at 3 a.m. to fix one stale cart; "
-    "it was the session store, so 40,000 users logged out at once."
+    "I pointed the load balancer at the status page — it was the only "
+    "host still returning 200. It is no longer returning 200."
 )
 
 
